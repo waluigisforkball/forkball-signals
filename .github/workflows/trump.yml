@@ -1,0 +1,53 @@
+name: Forkball White House (Trump filings)
+
+on:
+  schedule:
+    # Every 6 hours. OGE posts the President's transaction reports every few weeks.
+    - cron: '25 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  trump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install deps
+        run: pip install requests PyYAML
+
+      - name: Check OGE for new filings
+        id: check
+        run: python trump.py --check
+
+      - name: Install PDF + OCR tools
+        if: steps.check.outputs.new == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr
+
+      - name: Read new filings
+        if: steps.check.outputs.new == 'true'
+        env:
+          CAPITOL_WEBHOOK: ${{ secrets.CAPITOL_WEBHOOK }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python trump.py
+
+      - name: Commit results
+        if: steps.check.outputs.new == 'true'
+        run: |
+          git config user.name  "forkball-bot"
+          git config user.email "actions@github.com"
+          git add docs/trump.json docs/trump_seen.json || true
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "trump: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase -q origin main || true
+            git push
+          fi

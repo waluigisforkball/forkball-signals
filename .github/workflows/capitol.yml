@@ -48,5 +48,6 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "capitol: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase -q origin main || true
             git push
           fi

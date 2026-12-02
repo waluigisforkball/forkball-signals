@@ -13,6 +13,10 @@ Discord pings for:
 - anything by a `capitol.spotlight_politicians` name
 - repeat bets: the same member buying or selling the same ticker 2+ times in 60 days
 
+**White House:** every 6 hours `trump.py` checks the Office of Government Ethics API for new
+filings by President Trump, reads the scanned PDF (OCR), and flags lines naming companies in
+`trump_names.yaml`. Discord gets a card per new filing.
+
 Secrets: `FMP_API_KEY` (required), `DISCORD_WEBHOOK` or `CAPITOL_WEBHOOK`, `FINNHUB_KEY` (optional, adds a current price).
 
 The older intraday scan (`scan.py`) and paid daily brief (`daily_brief.py`) are

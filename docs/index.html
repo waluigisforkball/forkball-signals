@@ -53,6 +53,18 @@ a.doc { color: var(--accent); text-decoration: none; font-size: 12px; }
 .pol .c { text-align: right; font-size: 13px; align-self: center; }
 .empty { color: var(--muted); padding: 30px 0; text-align: center; }
 .more { display: block; width: 100%; margin: 14px 0; font: inherit; padding: 10px; border: 0; border-radius: 12px; background: var(--panel); color: var(--accent); cursor: pointer; }
+.wh { background: var(--panel); border-radius: 16px; padding: 14px 16px; border-left: 4px solid var(--accent); }
+.wh .h { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.wh .t { font-weight: 700; font-size: 17px; }
+.wh .m { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.wh .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.wh .tag { background: var(--bg); border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 600; }
+.wh details { margin-top: 10px; font-size: 13px; }
+.wh summary { cursor: pointer; color: var(--accent); }
+.wh .ln { display: grid; grid-template-columns: 54px 44px 1fr auto; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.wh .older { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.wh .older a { color: var(--accent); text-decoration: none; }
+.wh .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
 .foot { font-size: 12px; color: var(--muted); margin-top: 24px; line-height: 1.5; }
 @media (max-width: 560px) { h1 { font-size: 28px; } .tile .n { font-size: 22px; } .tile { padding: 10px 12px; } }
 </style>
@@ -66,6 +78,11 @@ a.doc { color: var(--accent); text-decoration: none; font-size: 12px; }
     <div class="tile"><div class="l">Last 14 days</div><div class="n" id="t1">—</div><div class="s">stock trades disclosed</div></div>
     <div class="tile"><div class="l">Buys vs sells</div><div class="n" id="t2">—</div><div class="s" id="t2s">last 14 days</div></div>
     <div class="tile"><div class="l">On your list</div><div class="n star" id="t3">—</div><div class="s">trades in your stocks</div></div>
+  </div>
+
+  <div id="whWrap" hidden>
+    <h2>🇺🇸 White House</h2>
+    <div class="wh" id="wh"></div>
   </div>
 
   <div id="patWrap" hidden>
@@ -95,6 +112,42 @@ const dirOf = (t) => /PURCHASE|BUY/.test(t.type || '') ? 'buy' : /SALE|SELL/.tes
 const fmtDate = (s) => { if (!s) return '?'; const d = new Date(s + 'T12:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
 const amt = (a) => (a || '').replace(/ - /g, '–').replace(/\$(\d{1,3}),(\d{3}),(\d{3})/g, (m, a1) => '$' + a1 + 'M').replace(/\$(\d{1,3}),(\d{3})(?!\d)/g, (m, a1) => '$' + a1 + 'K');
 const daysAgo = (s) => s ? (Date.now() - new Date(s + 'T12:00:00')) / 864e5 : 999;
+
+fetch('trump.json?t=' + Date.now()).then((r) => r.ok ? r.json() : null).then(renderWH).catch(() => {});
+
+function renderWH(d) {
+  const F = (d && d.filings) || []; if (!F.length) return;
+  const f = F[0], box = $('wh'); $('whWrap').hidden = false;
+  const h = el('div', 'h'); h.append(el('div', 't', 'Donald J. Trump'));
+  const a = el('a', 'doc', 'Open filing ↗'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; h.append(a);
+  box.append(h, el('div', 'm', `${f.kind} · posted ${fmtDate(f.posted)} · ${f.pages} pages · about ${(f.transactions || 0).toLocaleString()} transactions`));
+  const tags = el('div', 'tags');
+  if (!(f.summary || []).length) tags.append(el('span', 'm', 'None of your stocks showed up in this filing.'));
+  for (const sm of (f.summary || [])) {
+    const t = el('span', 'tag'); t.append('⭐ ' + sm.ticker + ' ');
+    if (sm.buys) t.append(el('span', 'buy', `▲${sm.buys} `));
+    if (sm.sells) t.append(el('span', 'sell', `▼${sm.sells}`));
+    if (!sm.buys && !sm.sells) t.append(el('span', 'other', `${sm.other}?`));
+    tags.append(t);
+  }
+  box.append(tags);
+  if ((f.matches || []).length) {
+    const det = el('details'); det.append(el('summary', null, `Show the ${f.matches.length} line${f.matches.length > 1 ? 's' : ''} on your list`));
+    for (const m of f.matches) {
+      const r = el('div', 'ln');
+      r.append(el('b', null, m.ticker), el('span', m.direction === 'BUY' ? 'buy' : m.direction === 'SELL' ? 'sell' : 'other', m.direction || '?'), el('span', null, m.date || ''), el('span', null, m.amount || ''));
+      r.title = m.line; det.append(r);
+    }
+    box.append(det);
+  }
+  const older = F.slice(1, 6);
+  if (older.length) {
+    const o = el('div', 'older'); o.append('Earlier: ');
+    older.forEach((x, i) => { const l = el('a', null, fmtDate(x.posted) + (x.summary && x.summary.length ? ` (${x.summary.length}⭐)` : '')); l.href = x.url; l.target = '_blank'; l.rel = 'noopener'; o.append(l); if (i < older.length - 1) o.append(' · '); });
+    box.append(o);
+  }
+  box.append(el('div', 'note', 'The President files with the Office of Government Ethics as scanned PDFs; this reads them automatically, so check the filing for exact details.'));
+}
 
 fetch('capitol.json?t=' + Date.now()).then((r) => r.json()).then((d) => { S.data = d; init(); })
   .catch(() => { $('sub').textContent = 'Couldn’t load the data. Try refreshing.'; });
