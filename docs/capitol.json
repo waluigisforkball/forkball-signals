@@ -1,9 +1,59 @@
 {
-  "generated_at": "2026-12-02T03:43:37.492093-05:00",
+  "generated_at": "2026-12-02T03:50:29.419480-05:00",
   "alert_floor": 50000,
+  "spotlight": [
+    "Pelosi",
+    "Olszewski"
+  ],
+  "my_tickers": {
+    "NKE": "Buffett watchlist",
+    "DKS": "Buffett watchlist",
+    "FWONK": "Buffett watchlist",
+    "BATRK": "Buffett watchlist",
+    "TKO": "Buffett watchlist",
+    "MSGS": "Buffett watchlist",
+    "DIS": "Buffett watchlist",
+    "CHDN": "Buffett watchlist",
+    "AAPL": "Position",
+    "GOOGL": "Watchlist",
+    "MSFT": "Watchlist",
+    "AMZN": "Watchlist",
+    "NFLX": "Buffett watchlist",
+    "SPOT": "Buffett watchlist",
+    "GRMN": "Buffett watchlist",
+    "KO": "Buffett watchlist",
+    "AXP": "Buffett watchlist",
+    "COST": "Buffett watchlist",
+    "CRSP": "Position",
+    "VRTX": "Buffett watchlist",
+    "DKNG": "Position",
+    "FLUT": "Buffett watchlist",
+    "MGM": "Buffett watchlist",
+    "ADBE": "Buffett watchlist",
+    "FIG": "Buffett watchlist",
+    "TTWO": "Buffett watchlist",
+    "RBLX": "Buffett watchlist",
+    "NTDOY": "Watchlist",
+    "GME": "Position",
+    "EBAY": "Buffett watchlist",
+    "SPY": "Watchlist",
+    "QQQ": "Watchlist",
+    "NVDA": "Watchlist",
+    "AMD": "Watchlist",
+    "TSM": "Watchlist",
+    "XBI": "Watchlist",
+    "EDIT": "Watchlist",
+    "BEAM": "Watchlist",
+    "MRNA": "Watchlist",
+    "IVV": "Position",
+    "SPGI": "Position",
+    "CHWY": "Position",
+    "HYSR": "Position",
+    "SNDL": "Position"
+  },
   "patterns": [
     {
-      "politician": "Paul, Rand (Senator)",
+      "politician": "Rand Paul",
       "chamber": "Senate",
       "ticker": "NVDA",
       "direction": "BUY",
@@ -16,7 +66,8 @@
         "$1,001 - $15,000",
         "$1,001 - $15,000",
         "$1,001 - $15,000"
-      ]
+      ],
+      "mine": "Watchlist"
     },
     {
       "politician": "John W. Hickenlooper",
@@ -31,7 +82,8 @@
       "amounts": [
         "$100,001 - $250,000",
         "$50,001 - $100,000"
-      ]
+      ],
+      "mine": ""
     }
   ],
   "trades": [
@@ -45,7 +97,12 @@
       "trade_date": "2026-11-24",
       "filing_date": "2026-11-29",
       "asset": "The Home Depot Inc",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037919.pdf"
+      "asset_type": "Stock",
+      "owner": "",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037919.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 5
     },
     {
       "politician": "David Taylor",
@@ -57,7 +114,12 @@
       "trade_date": "2026-11-24",
       "filing_date": "2026-11-29",
       "asset": "Lam Research Corp",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037919.pdf"
+      "asset_type": "Stock",
+      "owner": "",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037919.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 5
     },
     {
       "politician": "David Taylor",
@@ -69,7 +131,12 @@
       "trade_date": "2026-11-24",
       "filing_date": "2026-11-29",
       "asset": "The Procter & Gamble Co",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037919.pdf"
+      "asset_type": "Stock",
+      "owner": "",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037919.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 5
     },
     {
       "politician": "John W. Hickenlooper",
@@ -81,80 +148,12 @@
       "trade_date": "2026-11-09",
       "filing_date": "2026-11-29",
       "asset": "Liberty Media Corporation - Series C Common Stock",
+      "asset_type": "Stock",
+      "owner": "Spouse",
       "link": "https://efdsearch.senate.gov/search/view/ptr/1d75cb4e-2c07-44bc-b985-ef13e1142388/",
-      "price": 108.6
-    },
-    {
-      "politician": "Paul, Rand (Senator)",
-      "chamber": "Senate",
-      "ticker": "NVDA",
-      "type": "PURCHASE",
-      "amount": "$1,001 - $15,000",
-      "amount_floor": 1001,
-      "trade_date": "2026-11-09",
-      "filing_date": "2026-11-25",
-      "asset": "NVIDIA Corporation - Common Stock",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/99dc7269-2f99-4c8b-8d0c-a3a91328af84/"
-    },
-    {
-      "politician": "Paul, Rand (Senator)",
-      "chamber": "Senate",
-      "ticker": "NVDA",
-      "type": "PURCHASE",
-      "amount": "$1,001 - $15,000",
-      "amount_floor": 1001,
-      "trade_date": "2026-11-07",
-      "filing_date": "2026-11-25",
-      "asset": "NVIDIA Corporation - Common Stock",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/99dc7269-2f99-4c8b-8d0c-a3a91328af84/"
-    },
-    {
-      "politician": "Blumenthal, Richard (Senator)",
-      "chamber": "Senate",
-      "ticker": "",
-      "type": "SALE (PARTIAL)",
-      "amount": "$1,001 - $15,000",
-      "amount_floor": 1001,
-      "trade_date": "2026-11-06",
-      "filing_date": "2026-11-24",
-      "asset": "MH Built to Last LLC Company: MH Built to Last LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
-    },
-    {
-      "politician": "Blumenthal, Richard (Senator)",
-      "chamber": "Senate",
-      "ticker": "",
-      "type": "SALE (PARTIAL)",
-      "amount": "$1,001 - $15,000",
-      "amount_floor": 1001,
-      "trade_date": "2026-11-06",
-      "filing_date": "2026-11-24",
-      "asset": "MH Built to Last LLC Company: MH Built to Last LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
-    },
-    {
-      "politician": "Paul, Rand (Senator)",
-      "chamber": "Senate",
-      "ticker": "NVDA",
-      "type": "PURCHASE",
-      "amount": "$1,001 - $15,000",
-      "amount_floor": 1001,
-      "trade_date": "2026-11-05",
-      "filing_date": "2026-11-25",
-      "asset": "NVIDIA Corporation - Common Stock",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/99dc7269-2f99-4c8b-8d0c-a3a91328af84/"
-    },
-    {
-      "politician": "Suzan K. DelBene",
-      "chamber": "House",
-      "ticker": "",
-      "type": "PURCHASE",
-      "amount": "$15,001 - $50,000",
-      "amount_floor": 15001,
-      "trade_date": "2026-11-04",
-      "filing_date": "2026-11-27",
-      "asset": "Black Belt Energy Gas Dist Ala Gas 05.00% 10/01/2032 Proj Rev BDS Ser. 2026 M-1",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036857.pdf"
+      "is_stock": true,
+      "mine": "Buffett watchlist",
+      "lag_days": 20
     },
     {
       "politician": "John W. Hickenlooper",
@@ -166,8 +165,12 @@
       "trade_date": "2026-11-04",
       "filing_date": "2026-11-29",
       "asset": "SiriusXM Holdings Inc. - Common Stock",
+      "asset_type": "Stock",
+      "owner": "Spouse",
       "link": "https://efdsearch.senate.gov/search/view/ptr/1d75cb4e-2c07-44bc-b985-ef13e1142388/",
-      "price": 33.01
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 25
     },
     {
       "politician": "John W. Hickenlooper",
@@ -179,11 +182,100 @@
       "trade_date": "2026-10-29",
       "filing_date": "2026-11-29",
       "asset": "SiriusXM Holdings Inc. - Common Stock",
+      "asset_type": "Stock",
+      "owner": "Spouse",
       "link": "https://efdsearch.senate.gov/search/view/ptr/1d75cb4e-2c07-44bc-b985-ef13e1142388/",
-      "price": 33.01
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 31
     },
     {
-      "politician": "Blumenthal, Richard (Senator)",
+      "politician": "Suzan K. DelBene",
+      "chamber": "House",
+      "ticker": "",
+      "type": "PURCHASE",
+      "amount": "$15,001 - $50,000",
+      "amount_floor": 15001,
+      "trade_date": "2026-11-04",
+      "filing_date": "2026-11-27",
+      "asset": "Black Belt Energy Gas Dist Ala Gas 05.00% 10/01/2032 Proj Rev BDS Ser. 2026 M-1",
+      "asset_type": "Government Securities",
+      "owner": "Joint",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036857.pdf",
+      "is_stock": false,
+      "mine": "",
+      "lag_days": 23
+    },
+    {
+      "politician": "Rand Paul",
+      "chamber": "Senate",
+      "ticker": "NVDA",
+      "type": "PURCHASE",
+      "amount": "$1,001 - $15,000",
+      "amount_floor": 1001,
+      "trade_date": "2026-11-09",
+      "filing_date": "2026-11-25",
+      "asset": "NVIDIA Corporation - Common Stock",
+      "asset_type": "Stock",
+      "owner": "Self",
+      "link": "https://efdsearch.senate.gov/search/view/ptr/99dc7269-2f99-4c8b-8d0c-a3a91328af84/",
+      "is_stock": true,
+      "mine": "Watchlist",
+      "lag_days": 16
+    },
+    {
+      "politician": "Rand Paul",
+      "chamber": "Senate",
+      "ticker": "NVDA",
+      "type": "PURCHASE",
+      "amount": "$1,001 - $15,000",
+      "amount_floor": 1001,
+      "trade_date": "2026-11-07",
+      "filing_date": "2026-11-25",
+      "asset": "NVIDIA Corporation - Common Stock",
+      "asset_type": "Stock",
+      "owner": "Self",
+      "link": "https://efdsearch.senate.gov/search/view/ptr/99dc7269-2f99-4c8b-8d0c-a3a91328af84/",
+      "is_stock": true,
+      "mine": "Watchlist",
+      "lag_days": 18
+    },
+    {
+      "politician": "Rand Paul",
+      "chamber": "Senate",
+      "ticker": "NVDA",
+      "type": "PURCHASE",
+      "amount": "$1,001 - $15,000",
+      "amount_floor": 1001,
+      "trade_date": "2026-11-05",
+      "filing_date": "2026-11-25",
+      "asset": "NVIDIA Corporation - Common Stock",
+      "asset_type": "Stock",
+      "owner": "Self",
+      "link": "https://efdsearch.senate.gov/search/view/ptr/99dc7269-2f99-4c8b-8d0c-a3a91328af84/",
+      "is_stock": true,
+      "mine": "Watchlist",
+      "lag_days": 20
+    },
+    {
+      "politician": "Richard Blumenthal",
+      "chamber": "Senate",
+      "ticker": "",
+      "type": "SALE (PARTIAL)",
+      "amount": "$1,001 - $15,000",
+      "amount_floor": 1001,
+      "trade_date": "2026-11-06",
+      "filing_date": "2026-11-24",
+      "asset": "MH Built to Last LLC Company: MH Built to Last LLC (New York, NY) Description: Partnership",
+      "asset_type": "Other",
+      "owner": "Spouse",
+      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/",
+      "is_stock": false,
+      "mine": "",
+      "lag_days": 18
+    },
+    {
+      "politician": "Richard Blumenthal",
       "chamber": "Senate",
       "ticker": "",
       "type": "PURCHASE",
@@ -192,10 +284,15 @@
       "trade_date": "2026-10-26",
       "filing_date": "2026-11-24",
       "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
+      "asset_type": "Other",
+      "owner": "Spouse",
+      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/",
+      "is_stock": false,
+      "mine": "",
+      "lag_days": 29
     },
     {
-      "politician": "Blumenthal, Richard (Senator)",
+      "politician": "Richard Blumenthal",
       "chamber": "Senate",
       "ticker": "",
       "type": "PURCHASE",
@@ -204,58 +301,15 @@
       "trade_date": "2026-10-26",
       "filing_date": "2026-11-24",
       "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
+      "asset_type": "Other",
+      "owner": "Spouse",
+      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/",
+      "is_stock": false,
+      "mine": "",
+      "lag_days": 29
     },
     {
-      "politician": "Blumenthal, Richard (Senator)",
-      "chamber": "Senate",
-      "ticker": "",
-      "type": "PURCHASE",
-      "amount": "$50,001 - $100,000",
-      "amount_floor": 50001,
-      "trade_date": "2026-10-26",
-      "filing_date": "2026-11-24",
-      "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
-    },
-    {
-      "politician": "Blumenthal, Richard (Senator)",
-      "chamber": "Senate",
-      "ticker": "",
-      "type": "PURCHASE",
-      "amount": "$15,001 - $50,000",
-      "amount_floor": 15001,
-      "trade_date": "2026-10-26",
-      "filing_date": "2026-11-24",
-      "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
-    },
-    {
-      "politician": "Blumenthal, Richard (Senator)",
-      "chamber": "Senate",
-      "ticker": "",
-      "type": "PURCHASE",
-      "amount": "$15,001 - $50,000",
-      "amount_floor": 15001,
-      "trade_date": "2026-10-26",
-      "filing_date": "2026-11-24",
-      "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
-    },
-    {
-      "politician": "Blumenthal, Richard (Senator)",
-      "chamber": "Senate",
-      "ticker": "",
-      "type": "PURCHASE",
-      "amount": "$15,001 - $50,000",
-      "amount_floor": 15001,
-      "trade_date": "2026-10-26",
-      "filing_date": "2026-11-24",
-      "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
-    },
-    {
-      "politician": "Blumenthal, Richard (Senator)",
+      "politician": "Richard Blumenthal",
       "chamber": "Senate",
       "ticker": "",
       "type": "PURCHASE",
@@ -264,10 +318,15 @@
       "trade_date": "2026-10-26",
       "filing_date": "2026-11-24",
       "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
+      "asset_type": "Other",
+      "owner": "Spouse",
+      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/",
+      "is_stock": false,
+      "mine": "",
+      "lag_days": 29
     },
     {
-      "politician": "Blumenthal, Richard (Senator)",
+      "politician": "Richard Blumenthal",
       "chamber": "Senate",
       "ticker": "",
       "type": "PURCHASE",
@@ -276,10 +335,15 @@
       "trade_date": "2026-10-26",
       "filing_date": "2026-11-24",
       "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
+      "asset_type": "Other",
+      "owner": "Spouse",
+      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/",
+      "is_stock": false,
+      "mine": "",
+      "lag_days": 29
     },
     {
-      "politician": "Blumenthal, Richard (Senator)",
+      "politician": "Richard Blumenthal",
       "chamber": "Senate",
       "ticker": "",
       "type": "PURCHASE",
@@ -288,34 +352,15 @@
       "trade_date": "2026-10-23",
       "filing_date": "2026-11-24",
       "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
+      "asset_type": "Other",
+      "owner": "Spouse",
+      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/",
+      "is_stock": false,
+      "mine": "",
+      "lag_days": 32
     },
     {
-      "politician": "Blumenthal, Richard (Senator)",
-      "chamber": "Senate",
-      "ticker": "",
-      "type": "PURCHASE",
-      "amount": "$15,001 - $50,000",
-      "amount_floor": 15001,
-      "trade_date": "2026-10-23",
-      "filing_date": "2026-11-24",
-      "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
-    },
-    {
-      "politician": "Blumenthal, Richard (Senator)",
-      "chamber": "Senate",
-      "ticker": "",
-      "type": "PURCHASE",
-      "amount": "$15,001 - $50,000",
-      "amount_floor": 15001,
-      "trade_date": "2026-10-23",
-      "filing_date": "2026-11-24",
-      "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
-    },
-    {
-      "politician": "Blumenthal, Richard (Senator)",
+      "politician": "Richard Blumenthal",
       "chamber": "Senate",
       "ticker": "",
       "type": "PURCHASE",
@@ -324,34 +369,15 @@
       "trade_date": "2026-10-23",
       "filing_date": "2026-11-24",
       "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
+      "asset_type": "Other",
+      "owner": "Spouse",
+      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/",
+      "is_stock": false,
+      "mine": "",
+      "lag_days": 32
     },
     {
-      "politician": "Blumenthal, Richard (Senator)",
-      "chamber": "Senate",
-      "ticker": "",
-      "type": "PURCHASE",
-      "amount": "$1,001 - $15,000",
-      "amount_floor": 1001,
-      "trade_date": "2026-10-23",
-      "filing_date": "2026-11-24",
-      "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
-    },
-    {
-      "politician": "Blumenthal, Richard (Senator)",
-      "chamber": "Senate",
-      "ticker": "",
-      "type": "PURCHASE",
-      "amount": "$15,001 - $50,000",
-      "amount_floor": 15001,
-      "trade_date": "2026-10-23",
-      "filing_date": "2026-11-24",
-      "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
-    },
-    {
-      "politician": "Blumenthal, Richard (Senator)",
+      "politician": "Richard Blumenthal",
       "chamber": "Senate",
       "ticker": "",
       "type": "PURCHASE",
@@ -360,22 +386,15 @@
       "trade_date": "2026-10-23",
       "filing_date": "2026-11-24",
       "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
+      "asset_type": "Other",
+      "owner": "Spouse",
+      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/",
+      "is_stock": false,
+      "mine": "",
+      "lag_days": 32
     },
     {
-      "politician": "Blumenthal, Richard (Senator)",
-      "chamber": "Senate",
-      "ticker": "",
-      "type": "PURCHASE",
-      "amount": "$100,001 - $250,000",
-      "amount_floor": 100001,
-      "trade_date": "2026-10-23",
-      "filing_date": "2026-11-24",
-      "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
-    },
-    {
-      "politician": "Blumenthal, Richard (Senator)",
+      "politician": "Richard Blumenthal",
       "chamber": "Senate",
       "ticker": "",
       "type": "PURCHASE",
@@ -384,7 +403,12 @@
       "trade_date": "2026-10-15",
       "filing_date": "2026-11-24",
       "asset": "MH Four Winds LLC Company: MH Four Winds LLC (New York, NY) Description: Partnership",
-      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/"
+      "asset_type": "Other",
+      "owner": "Spouse",
+      "link": "https://efdsearch.senate.gov/search/view/ptr/9d3510cc-b11b-4777-a8a8-f0a58e886290/",
+      "is_stock": false,
+      "mine": "",
+      "lag_days": 40
     },
     {
       "politician": "Harriet Hageman",
@@ -396,7 +420,12 @@
       "trade_date": "2026-10-14",
       "filing_date": "2026-11-24",
       "asset": "Advanced Micro Devices Inc",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "Watchlist",
+      "lag_days": 41
     },
     {
       "politician": "Harriet Hageman",
@@ -408,7 +437,12 @@
       "trade_date": "2026-10-14",
       "filing_date": "2026-11-24",
       "asset": "Air Products and Chemicals Inc",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 41
     },
     {
       "politician": "Harriet Hageman",
@@ -420,7 +454,12 @@
       "trade_date": "2026-09-08",
       "filing_date": "2026-11-24",
       "asset": "Abbott Laboratories",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 77
     },
     {
       "politician": "Harriet Hageman",
@@ -432,7 +471,12 @@
       "trade_date": "2026-07-02",
       "filing_date": "2026-11-24",
       "asset": "Airbnb Inc",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 145
     },
     {
       "politician": "Harriet Hageman",
@@ -444,7 +488,12 @@
       "trade_date": "2026-07-02",
       "filing_date": "2026-11-24",
       "asset": "Alphabet Inc",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "Watchlist",
+      "lag_days": 145
     },
     {
       "politician": "Harriet Hageman",
@@ -456,7 +505,12 @@
       "trade_date": "2026-07-02",
       "filing_date": "2026-11-24",
       "asset": "Amazon.com Inc",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "Watchlist",
+      "lag_days": 145
     },
     {
       "politician": "Harriet Hageman",
@@ -468,7 +522,12 @@
       "trade_date": "2026-04-29",
       "filing_date": "2026-11-24",
       "asset": "Air Products and Chemicals Inc",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 209
     },
     {
       "politician": "Harriet Hageman",
@@ -480,7 +539,12 @@
       "trade_date": "2026-04-29",
       "filing_date": "2026-11-24",
       "asset": "Airbnb Inc",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 209
     },
     {
       "politician": "Harriet Hageman",
@@ -492,7 +556,12 @@
       "trade_date": "2026-04-29",
       "filing_date": "2026-11-24",
       "asset": "Alphabet Inc",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "Watchlist",
+      "lag_days": 209
     },
     {
       "politician": "Harriet Hageman",
@@ -504,7 +573,12 @@
       "trade_date": "2026-04-29",
       "filing_date": "2026-11-24",
       "asset": "American Electric Power Co Inc",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 209
     },
     {
       "politician": "Harriet Hageman",
@@ -516,7 +590,12 @@
       "trade_date": "2026-03-31",
       "filing_date": "2026-11-24",
       "asset": "Adobe Inc",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "Buffett watchlist",
+      "lag_days": 238
     },
     {
       "politician": "Harriet Hageman",
@@ -528,7 +607,12 @@
       "trade_date": "2026-03-31",
       "filing_date": "2026-11-24",
       "asset": "Amazon.com Inc",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "Watchlist",
+      "lag_days": 238
     },
     {
       "politician": "Harriet Hageman",
@@ -540,7 +624,12 @@
       "trade_date": "2026-02-24",
       "filing_date": "2026-11-24",
       "asset": "Airbnb Inc",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 273
     },
     {
       "politician": "Harriet Hageman",
@@ -552,31 +641,12 @@
       "trade_date": "2026-02-17",
       "filing_date": "2026-11-24",
       "asset": "Accenture PLC",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
-    },
-    {
-      "politician": "Harriet Hageman",
-      "chamber": "House",
-      "ticker": "ACN",
-      "type": "SALE",
-      "amount": "$1,001 - $15,000",
-      "amount_floor": 1001,
-      "trade_date": "2026-02-17",
-      "filing_date": "2026-11-24",
-      "asset": "Accenture PLC",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
-    },
-    {
-      "politician": "Harriet Hageman",
-      "chamber": "House",
-      "ticker": "ACN",
-      "type": "SALE",
-      "amount": "$1,001 - $15,000",
-      "amount_floor": 1001,
-      "trade_date": "2026-02-13",
-      "filing_date": "2026-11-24",
-      "asset": "Accenture PLC",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 280
     },
     {
       "politician": "Harriet Hageman",
@@ -588,7 +658,12 @@
       "trade_date": "2026-02-13",
       "filing_date": "2026-11-24",
       "asset": "Accenture PLC",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 284
     },
     {
       "politician": "Harriet Hageman",
@@ -600,19 +675,12 @@
       "trade_date": "2026-02-13",
       "filing_date": "2026-11-24",
       "asset": "Accenture PLC",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
-    },
-    {
-      "politician": "Harriet Hageman",
-      "chamber": "House",
-      "ticker": "ACN",
-      "type": "PURCHASE",
-      "amount": "$1,001 - $15,000",
-      "amount_floor": 1001,
-      "trade_date": "2026-02-13",
-      "filing_date": "2026-11-24",
-      "asset": "Accenture PLC",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 284
     },
     {
       "politician": "Harriet Hageman",
@@ -624,19 +692,12 @@
       "trade_date": "2026-01-21",
       "filing_date": "2026-11-24",
       "asset": "Accenture PLC",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
-    },
-    {
-      "politician": "Harriet Hageman",
-      "chamber": "House",
-      "ticker": "ACN",
-      "type": "PURCHASE",
-      "amount": "$1,001 - $15,000",
-      "amount_floor": 1001,
-      "trade_date": "2026-01-21",
-      "filing_date": "2026-11-24",
-      "asset": "Accenture PLC",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+      "asset_type": "Stock",
+      "owner": "Spouse",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 307
     }
   ]
 }
