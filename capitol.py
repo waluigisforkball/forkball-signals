@@ -70,7 +70,11 @@ def fetch_feed(url: str, chamber: str, pages: int = 3) -> list[dict]:
             r = requests.get(url, timeout=30, params={
                 "page": page, "limit": 100, "apikey": FMP_KEY,
             }, headers={"User-Agent": "forkball-signals"})
-            data = r.json()
+            try:
+                data = r.json()
+            except ValueError:
+                print(f"  {chamber} FMP returned HTTP {r.status_code}, not JSON: {r.text[:300]!r}", file=sys.stderr)
+                break
             if isinstance(data, dict) and data.get("Error Message"):
                 print(f"  {chamber} FMP error: {data['Error Message']}", file=sys.stderr)
                 break
