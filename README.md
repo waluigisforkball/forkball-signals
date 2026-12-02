@@ -1,5 +1,26 @@
 # Forkball Signals
 
+**Capitol Trades tracker.** Every 4 hours a GitHub Action pulls the newest House and
+Senate stock-trade disclosures (Financial Modeling Prep free plan), updates the
+dashboard, and posts clean Discord alerts.
+
+**Dashboard:** https://waluigisforkball.github.io/forkball-signals/
+
+Discord pings for:
+- any stock trade in a ticker you own or watch (`config.yaml` positions/watchlist,
+  plus the Buffett Grades watchlist in `waluigisforkball/buffett-grades`)
+- stock trades at or above `capitol.alert_min_amount`
+- anything by a `capitol.spotlight_politicians` name
+- repeat bets: the same member buying or selling the same ticker 2+ times in 60 days
+
+Secrets: `FMP_API_KEY` (required), `DISCORD_WEBHOOK` or `CAPITOL_WEBHOOK`, `FINNHUB_KEY` (optional, adds a current price).
+
+The older intraday scan (`scan.py`) and paid daily brief (`daily_brief.py`) are
+switched off in the Actions tab. Their original docs follow.
+
+---
+
+
 A **completely free** scheduled market tripwire. It watches your positions,
 watchlist, and catalyst themes; when something trips a rule (a price move, a
 catalyst keyword, a level cross) it pushes you a Discord alert and posts it to a
