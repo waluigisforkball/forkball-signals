@@ -383,7 +383,12 @@ def main():
     new_patterns = [] if first_run else [p for p in patterns if pattern_id(p) not in patterns_alerted]
     print(f"  {len(patterns)} repeat bet(s), {len(new_patterns)} new")
 
-    post_discord(to_alert, new_patterns)
+    if os.environ.get("TEST_ALERT") == "true":
+        # Manual "send a test alert" run: re-post a sample so the format can be checked.
+        sample = sorted([t for t in trades if t.get("is_stock")], key=lambda t: (not t.get("mine"), t.get("filing_date") or ""))[:2]
+        post_discord(sample, patterns[:1])
+    else:
+        post_discord(to_alert, new_patterns)
 
     trades.sort(key=lambda t: (t.get("filing_date") or "", t.get("trade_date") or ""), reverse=True)
     OUT_PATH.write_text(json.dumps({

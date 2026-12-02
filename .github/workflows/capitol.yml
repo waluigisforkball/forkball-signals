@@ -6,6 +6,11 @@ on:
     # chamber, so frequent runs keep busy filing days from slipping past.
     - cron: '10 */4 * * *'
   workflow_dispatch:        # manual trigger from the Actions tab
+    inputs:
+      test_alert:
+        description: "Send a sample Discord alert (to check the format)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -29,6 +34,7 @@ jobs:
           FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
           CAPITOL_WEBHOOK: ${{ secrets.CAPITOL_WEBHOOK }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          TEST_ALERT: ${{ inputs.test_alert }}
         run: python capitol.py
 
       - name: Commit results
