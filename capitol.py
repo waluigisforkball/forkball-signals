@@ -60,11 +60,13 @@ def parse_date(s: str):
     return None
 
 
-# FMP's free plan caps `limit` at 25 per request (HTTP 402 above that).
+# FMP's free plan allows only page 0 with limit <= 25 (HTTP 402 otherwise),
+# so each run sees the 25 newest filings per chamber. The workflow runs
+# several times a day so busy filing days aren't missed.
 PAGE_SIZE = 25
 
 
-def fetch_feed(url: str, chamber: str, pages: int = 8) -> list[dict]:
+def fetch_feed(url: str, chamber: str, pages: int = 1) -> list[dict]:
     if not FMP_KEY:
         print(f"  FMP_API_KEY not set; cannot fetch {chamber}.", file=sys.stderr)
         return []
