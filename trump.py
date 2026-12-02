@@ -131,6 +131,47 @@ def squash(s: str) -> str:
 DIR_BUY = re.compile(r"\b[PLIO1l|]?\s?[UOC][RI]?[CGE]?HA[SC5][EO0]\b|PURCH|URCHAS", re.I)
 DIR_SELL = re.compile(r"\bSA[L1I][EO0]\b|\bSALE", re.I)
 DATE = re.compile(r"(\d{1,2})\s?[/1lI]\s?(\d{1,2})\s?[/1lI]\s?(20\d\d)")
+DATE_TOKEN = re.compile(r"\b([0-9/lI|]{3,7}?)[/1lI|]?(20\d\d)\b")
+
+
+def read_date(text: str, posted: str) -> str:
+    """OCR often turns '/' into '1' ('9/10/2026' -> '911012026'). Try every way of
+    splitting the digits and keep a date that falls in the 6 months before posting."""
+    try:
+        end = dt.date.fromisoformat(posted[:10])
+    except ValueError:
+        end = dt.date.today()
+    start = end - dt.timedelta(days=185)
+    for m in DATE_TOKEN.finditer(text):
+        body = re.sub(r"[lI|]", "1", m.group(1)).rstrip("/")
+        year = int(m.group(2))
+        for parts in _splits(body):
+            mo, dy = parts
+            try:
+                d = dt.date(year, mo, dy)
+            except ValueError:
+                continue
+            if start <= d <= end:
+                return f"{mo}/{dy}/{year}"
+    return ""
+
+
+def _splits(body: str):
+    """Yield (month, day) readings of strings like '9/10', '9110', '91101', '12/3'."""
+    seps = "/1"
+    for i in range(1, 3):  # month is 1-2 digits
+        mo = body[:i]
+        rest = body[i:]
+        if not mo.isdigit():
+            continue
+        for skip in (1, 0):  # separator present (often read as '1') or lost
+            if skip and (not rest or rest[0] not in seps):
+                continue
+            r2 = rest[skip:].rstrip("/")
+            for j in (2, 1):
+                dy, tail = r2[:j], r2[j:]
+                if dy.isdigit() and (tail == "" or tail in seps):
+                    yield int(mo), int(dy)
 NUM = r"(\d{1,3}(?:[,. ]\d{3})+|\d{4,})"
 AMOUNT = re.compile(r"[\$S5s]\s?" + NUM + r"[^\d$\n]{1,6}[\$S5s]?\s?" + NUM)
 
@@ -146,7 +187,7 @@ def clean_amount(m) -> str:
     return f"{short(lo)}–{short(hi)}"
 
 
-def find_matches(text: str, names: dict) -> list[dict]:
+def find_matches(text: str, names: dict, posted: str = "") -> list[dict]:
     terms = [(tk, squash(n)) for tk, ns in names.items() for n in (ns if isinstance(ns, list) else [ns])]
     lines = [ln for ln in text.splitlines() if ln.strip()]
     found = []
@@ -161,12 +202,12 @@ def find_matches(text: str, names: dict) -> list[dict]:
                 return rx.search(ln) or rx.search(nxt)
             direction = ("SELL" if DIR_SELL.search(ln) else "BUY" if DIR_BUY.search(ln)
                          else "SELL" if DIR_SELL.search(nxt) else "BUY" if DIR_BUY.search(nxt) else "")
-            dm = pick(DATE)
             am = pick(AMOUNT)
+            date = read_date(ln, posted) or read_date(nxt, posted)
             found.append({
                 "ticker": tk,
                 "direction": direction,
-                "date": f"{int(dm.group(1))}/{int(dm.group(2))}/{dm.group(3)}" if dm else "",
+                "date": date,
                 "amount": clean_amount(am) if am else "",
                 "line": re.sub(r"\s+", " ", ln).strip()[:160],
             })
@@ -240,8 +281,9 @@ def main():
     seen = set(load_json(SEEN_PATH, {}).get("ids", []))
     first_run = not SEEN_PATH.exists()
     new = [f for f in filings if f["id"] not in seen]
-    if first_run:
-        new = filings[:1]  # seed: read only the latest so the dashboard isn't empty
+    reprocess = os.environ.get("REPROCESS_LATEST") == "true"
+    if first_run or reprocess:
+        new = filings[:1]  # seed or re-read only the latest filing
     print(f"OGE: {len(filings)} Trump filings, {len(new)} to process" + (" (first run)" if first_run else ""))
 
     if check_only:
@@ -262,13 +304,14 @@ def main():
         except Exception as e:
             print(f"  couldn't read filing: {e}", file=sys.stderr)
             continue
-        matches = find_matches(text, names)
+        matches = find_matches(text, names, f["posted"])
         f.update({"pages": pages, "transactions": count_transactions(text),
                   "matches": matches[:200], "summary": summarize(matches)})
         print(f"  {pages} pages, ~{f['transactions']} transaction lines, {len(matches)} lines on your list")
         data["filings"] = [x for x in data["filings"] if x["id"] != f["id"]] + [f]
         seen.add(f["id"])
-        post_discord(f)
+        if not reprocess:
+            post_discord(f)
     if first_run:
         seen |= {f["id"] for f in filings}  # don't alert on the backlog
 

@@ -5,6 +5,11 @@ on:
     # Every 6 hours. OGE posts the President's transaction reports every few weeks.
     - cron: '25 */6 * * *'
   workflow_dispatch:
+    inputs:
+      reprocess_latest:
+        description: "Re-read the latest filing (no Discord post)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,6 +30,8 @@ jobs:
 
       - name: Check OGE for new filings
         id: check
+        env:
+          REPROCESS_LATEST: ${{ inputs.reprocess_latest }}
         run: python trump.py --check
 
       - name: Install PDF + OCR tools
@@ -36,6 +43,7 @@ jobs:
         env:
           CAPITOL_WEBHOOK: ${{ secrets.CAPITOL_WEBHOOK }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          REPROCESS_LATEST: ${{ inputs.reprocess_latest }}
         run: python trump.py
 
       - name: Commit results
