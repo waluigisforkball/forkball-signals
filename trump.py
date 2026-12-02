@@ -51,12 +51,17 @@ MAX_NEW_PER_RUN = 3  # OCR is slow; catch up over several runs if many land at o
 def list_filings() -> list[dict]:
     r = requests.get(API, params={"start": 0, "length": 100, "search[value]": "Trump"}, headers=UA, timeout=60)
     r.raise_for_status()
+    payload = r.json()
+    rows = payload.get("data", []) if isinstance(payload, dict) else []
     out = []
-    for rec in r.json().get("data", []):
-        if rec.get("name", "").strip() != FILER:
+    for rec in rows:
+        if isinstance(rec, list):  # some DataTables APIs return arrays instead of objects
+            rec = dict(zip(["type", "name", "agency", "title", "level", "docDate", "amended"], rec))
+        name = re.sub(r"<[^>]+>", "", str(rec.get("name", ""))).strip()
+        if not name.lower().startswith("trump, donald"):
             continue
-        typ = rec.get("type", "")
-        m = re.search(r'href="([^"]+)"', typ)
+        typ = str(rec.get("type", ""))
+        m = re.search(r"""href\s*=\s*["']([^"']+)["']""", typ)
         if not m or "$FILE" not in m.group(1):
             continue  # "Request this Document" rows have no public PDF
         label = re.sub(r"<[^>]+>", "", typ).strip()
@@ -76,6 +81,9 @@ def list_filings() -> list[dict]:
             "url": url.replace(" ", "%20"),
         })
     out.sort(key=lambda f: f["posted"], reverse=True)
+    if not out:
+        print(f"  API returned {len(rows)} rows (recordsFiltered={payload.get('recordsFiltered') if isinstance(payload, dict) else '?'}); "
+              f"sample: {str(rows[:2])[:600]}", file=sys.stderr)
     return out
 
 
