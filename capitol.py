@@ -60,7 +60,11 @@ def parse_date(s: str):
     return None
 
 
-def fetch_feed(url: str, chamber: str, pages: int = 3) -> list[dict]:
+# FMP's free plan caps `limit` at 25 per request (HTTP 402 above that).
+PAGE_SIZE = 25
+
+
+def fetch_feed(url: str, chamber: str, pages: int = 8) -> list[dict]:
     if not FMP_KEY:
         print(f"  FMP_API_KEY not set; cannot fetch {chamber}.", file=sys.stderr)
         return []
@@ -68,7 +72,7 @@ def fetch_feed(url: str, chamber: str, pages: int = 3) -> list[dict]:
     for page in range(pages):
         try:
             r = requests.get(url, timeout=30, params={
-                "page": page, "limit": 100, "apikey": FMP_KEY,
+                "page": page, "limit": PAGE_SIZE, "apikey": FMP_KEY,
             }, headers={"User-Agent": "forkball-signals"})
             try:
                 data = r.json()
@@ -83,7 +87,7 @@ def fetch_feed(url: str, chamber: str, pages: int = 3) -> list[dict]:
             for it in data:
                 it["_chamber"] = chamber
             out += data
-            if len(data) < 100:
+            if len(data) < PAGE_SIZE:
                 break
         except Exception as e:
             print(f"  {chamber} feed fetch failed (page {page}): {e}", file=sys.stderr)
