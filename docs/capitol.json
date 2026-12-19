@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T15:28:39.949021-05:00",
+  "generated_at": "2026-12-18T23:59:03.628849-05:00",
   "alert_floor": 50000,
   "spotlight": [
     "Pelosi",
@@ -106,6 +106,22 @@
       "mine": "Watchlist"
     },
     {
+      "politician": "Thomas Kean",
+      "chamber": "House",
+      "ticker": "SYK",
+      "direction": "SELL",
+      "trade_count": 2,
+      "first_trade": "2026-11-30",
+      "last_trade": "2026-11-30",
+      "span_days": 0,
+      "total_amount_floor": 2002,
+      "amounts": [
+        "$1,001 - $15,000",
+        "$1,001 - $15,000"
+      ],
+      "mine": ""
+    },
+    {
       "politician": "Maria Elvira Salazar",
       "chamber": "House",
       "ticker": "META",
@@ -170,6 +186,22 @@
       "mine": ""
     },
     {
+      "politician": "Thomas Kean",
+      "chamber": "House",
+      "ticker": "FIS",
+      "direction": "SELL",
+      "trade_count": 2,
+      "first_trade": "2026-11-10",
+      "last_trade": "2026-11-10",
+      "span_days": 0,
+      "total_amount_floor": 2002,
+      "amounts": [
+        "$1,001 - $15,000",
+        "$1,001 - $15,000"
+      ],
+      "mine": ""
+    },
+    {
       "politician": "Harriet Hageman",
       "chamber": "House",
       "ticker": "CVS",
@@ -216,6 +248,22 @@
         "$50,001 - $100,000"
       ],
       "mine": ""
+    },
+    {
+      "politician": "Thomas Kean",
+      "chamber": "House",
+      "ticker": "NVT",
+      "direction": "SELL",
+      "trade_count": 2,
+      "first_trade": "2026-11-03",
+      "last_trade": "2026-11-03",
+      "span_days": 0,
+      "total_amount_floor": 2002,
+      "amounts": [
+        "$1,001 - $15,000",
+        "$1,001 - $15,000"
+      ],
+      "mine": ""
     }
   ],
   "trades": [
@@ -239,19 +287,70 @@
     {
       "politician": "Thomas Kean",
       "chamber": "House",
+      "ticker": "SYK",
+      "type": "SALE (PARTIAL)",
+      "amount": "$1,001 - $15,000",
+      "amount_floor": 1001,
+      "trade_date": "2026-11-30",
+      "filing_date": "2026-12-17",
+      "asset": "Stryker Corporation Common Stock",
+      "asset_type": "Stock",
+      "owner": "",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 17
+    },
+    {
+      "politician": "Steve Cohen",
+      "chamber": "House",
+      "ticker": "",
+      "type": "PURCHASE",
+      "amount": "$250,001 - $500,000",
+      "amount_floor": 250001,
+      "trade_date": "2026-11-27",
+      "filing_date": "2026-12-17",
+      "asset": "US Tres Bill Int 0.000% Mat 11/26/2027 Dtd 11/27/2026",
+      "asset_type": "Government Securities",
+      "owner": "",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038013.pdf",
+      "is_stock": false,
+      "mine": "",
+      "lag_days": 20
+    },
+    {
+      "politician": "Thomas Kean",
+      "chamber": "House",
       "ticker": "AKAM",
       "type": "PURCHASE",
       "amount": "$1,001 - $15,000",
       "amount_floor": 1001,
       "trade_date": "2026-11-25",
       "filing_date": "2026-12-17",
-      "asset": "AKAMAI TECHNOLOGIES Inc",
+      "asset": "Akamai Technologies, Inc. - Common Stock",
       "asset_type": "Stock",
       "owner": "",
       "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf",
       "is_stock": true,
       "mine": "",
       "lag_days": 22
+    },
+    {
+      "politician": "Thomas Kean",
+      "chamber": "House",
+      "ticker": "ESAB",
+      "type": "SALE (PARTIAL)",
+      "amount": "$1,001 - $15,000",
+      "amount_floor": 1001,
+      "trade_date": "2026-11-12",
+      "filing_date": "2026-12-17",
+      "asset": "ESAB Corporation Common Stock",
+      "asset_type": "Stock",
+      "owner": "",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 35
     },
     {
       "politician": "Thomas Kean",
@@ -279,7 +378,24 @@
       "amount_floor": 1001,
       "trade_date": "2026-11-10",
       "filing_date": "2026-12-17",
-      "asset": "Talen Energy Corp",
+      "asset": "Talen Energy Corporation",
+      "asset_type": "Stock",
+      "owner": "",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 37
+    },
+    {
+      "politician": "Thomas Kean",
+      "chamber": "House",
+      "ticker": "FIS",
+      "type": "SALE (FULL)",
+      "amount": "$1,001 - $15,000",
+      "amount_floor": 1001,
+      "trade_date": "2026-11-10",
+      "filing_date": "2026-12-17",
+      "asset": "Fidelity National Information Services, Inc. Common Stock",
       "asset_type": "Stock",
       "owner": "",
       "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf",
@@ -296,7 +412,7 @@
       "amount_floor": 1001,
       "trade_date": "2026-11-03",
       "filing_date": "2026-12-17",
-      "asset": "MasTec Inc",
+      "asset": "MasTec, Inc. Common Stock",
       "asset_type": "Stock",
       "owner": "",
       "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf",
@@ -314,6 +430,23 @@
       "trade_date": "2026-11-03",
       "filing_date": "2026-12-17",
       "asset": "nVent Electric PLC",
+      "asset_type": "Stock",
+      "owner": "",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf",
+      "is_stock": true,
+      "mine": "",
+      "lag_days": 44
+    },
+    {
+      "politician": "Thomas Kean",
+      "chamber": "House",
+      "ticker": "NVT",
+      "type": "SALE (PARTIAL)",
+      "amount": "$1,001 - $15,000",
+      "amount_floor": 1001,
+      "trade_date": "2026-11-03",
+      "filing_date": "2026-12-17",
+      "asset": "nVent Electric PLC Ordinary Shares",
       "asset_type": "Stock",
       "owner": "",
       "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf",
